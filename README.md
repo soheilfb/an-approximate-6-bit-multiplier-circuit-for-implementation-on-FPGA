@@ -1,0 +1,2 @@
+# an approximate 6 bit multiplier circuit for implementation on FPGA
+ Implementing machine learning algorithms on FPGA chips often demands significant hardware resources and logic blocks, leading to scalability limitations. One effective strategy to reduce resource usage is to employ approximate computing techniques. Since multiplication is a major contributor to both resource consumption and latency, it is a common target for approximation.
