@@ -1,0 +1,366 @@
+import math
+def decToBin12b(dec):  # convert decimal to binary
+    binNum = [0, 0, 0, 0, 0, 0]
+    for i in range(0, 12):
+        if dec == 1:
+            binNum[i] = 1
+            break
+        elif dec == 0:
+            binNum[i] = 0
+            break
+        binNum[i] = dec % 2
+        dec = math.floor(dec / 2)
+    return binNum
+
+
+def decToBin24b(dec):  # convert decimal to binary
+    binNum = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+    for i in range(0, 12):
+        if dec == 1:
+            binNum[i] = 1
+            break
+        elif dec == 0:
+            binNum[i] = 0
+            break
+        binNum[i] = dec % 2
+        dec = math.floor(dec / 2)
+    return binNum
+
+
+def mux(a, b, select):
+    if select == 0:
+        return a
+    else:
+        return b
+
+
+def fa(a, b, cin):
+    faResult = [0, 0]  # faResult=[sum,carry]
+    c = a + b + cin
+    if c == 3:
+        faResult[0] = 1
+        faResult[1] = 1
+    elif c == 2:
+        faResult[0] = 0
+        faResult[1] = 1
+    elif c == 1:
+        faResult[0] = 1
+        faResult[1] = 0
+    else:
+        faResult[0] = 0
+        faResult[1] = 0
+    return faResult
+
+
+def ha(a, b):
+    haResult = [0, 0]
+    c = a + b
+    if c == 2:
+        haResult[0] = 0
+        haResult[1] = 1
+    elif c == 1:
+        haResult[0] = 1
+        haResult[1] = 0
+    else:
+        haResult[0] = 0
+        haResult[1] = 0
+    return haResult
+
+def cgne(a, b, c):
+    if (a == 1 and b == 1) or (a == 1 and c == 1) or (b == 1 and c == 1):
+        return 1
+    else:
+        return 0
+
+def xor(a, b):
+    if (a == 1 and b == 1) or (a == 0 and b == 0):
+        return 0
+    else:
+        return 1
+
+
+def And(a, b):
+    if (a == 1 and b == 1):
+        return 1
+    else:
+        return 0
+
+def nand(a, b):
+    if (a == 1 and b == 1):
+        return 0
+    else:
+        return 1
+
+def Or(a, b):
+    if (a == 0 and b == 0):
+        return 0
+    else:
+        return 1
+
+def nor(a, b):
+    if (a == 0 and b == 0):
+        return 1
+    else:
+        return 0
+
+def Not(a):
+    if (a == 0):
+        return 1
+    else:
+        return 0
+
+def comp4to2(a, b, c, d, cin):
+    if cin == 0:
+        nCin = 1
+    else:
+        nCin = 0
+    comp4to2Result = [0, 0, 0]  # comp4to2Result=[sum,carry,cout]
+    comp4to2Result[0] = mux(cin, nCin, xor(xor(a, b), xor(c, d)))
+    comp4to2Result[1] = mux(d, cin, xor(xor(a, b), xor(c, d)))
+    comp4to2Result[2] = mux(a, c, xor(a, b))
+    return comp4to2Result
+
+def comp4to2appr(a, b, c, d):
+    W1_1 = xor(a, b);
+    W2_2 = c or d;
+    carry1 = (a and b) or (a and c) or (a and d) or (b and c) or (c and d);
+    comp4to2apprResult = [0, 0]
+    comp4to2apprResult[0] = xor(W1_1, W2_2);
+    comp4to2apprResult[1] = carry1;
+    return comp4to2apprResult
+
+
+def comp5to2(a, b, c, d, e, cin1, cin2):
+    comp5to2Result = [0, 0, 0, 0]  # comp5to2Result=[sum,carry,cout1,cout2]
+    comp5to2Result[0] = xor(cin2, xor(xor(e, cin1), xor(xor(a, b), xor(c, d))))
+    comp5to2Result[1] = mux(e, cin2, xor(xor(e, cin1), xor(xor(a, b), xor(c, d))))
+    comp5to2Result[2] = cgne(a, b, c)
+    comp5to2Result[3] = mux(d, cin1, xor(xor(a, b), xor(c, d)))
+    return comp5to2Result
+
+
+def comp5to2appr(X1, X2, X3, X4, X5):
+
+    W1 = xor(X1, X2)
+    W2 = xor(X3, X4)
+    W3 = xor(W1, W2)
+    #W4 = xor(W1,W2)
+    comp5to2Result = [0, 0]  # comp6to2Result=[sum,carry,cout1,cout2,cout3]
+    comp5to2Result[0] = xor(X5,W3)
+    comp5to2Result[1] = (X1 and X2) or (X1 and X3) or (X1 and X4) or (X1 and X5)  or (X2 and X3) or (X2 and X4) or (
+                                X2 and X5)  or (X3 and X4) or (X3 and X5) or  (
+                                   X4 and X5) ;
+    return comp5to2Result
+
+
+def comp6to2appr(X1, X2, X3, X4, X5, X6):
+
+    W1 = xor(X1, X2)
+    W2 = xor(X3, X4)
+    W3 = xor(X5, X6)
+    W4 = xor(W1,W2)
+    comp6to2Result = [0, 0]  # comp6to2Result=[sum,carry,cout1,cout2,cout3]
+    comp6to2Result[0] = xor(W3,W4)
+    comp6to2Result[1] = (X1 and X2) or (X1 and X3) or (X1 and X4) or (X1 and X5) or (X1 and X6) or (X2 and X3) or (X2 and X4) or (
+                                X2 and X5) or (X2 and X6) or (X3 and X4) or (X3 and X5) or (X3 and X6) or (
+                                   X4 and X5) or (
+                               X4 and X6) or (X5 and X6);
+    return comp6to2Result
+
+
+def toMultiply(a, b):
+    multiResult = [[], [], [], [], [], [], [], [], [], [], [], []]
+    ziro = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,0]
+    for i in range(0, 6):
+        if b[i] == 0:
+            multiResult[i] = ziro
+        else:
+            multiResult[i] = a
+
+    return multiResult
+
+
+with open("results.txt", "w") as file:
+    error_count = 0
+    total_count = 0
+    for i in range(64):
+        for j in range(64):
+            number1 = i
+            number2 = j
+
+            firstNum = []
+            secondNum = []
+            trueValue = []
+
+            firstNum = decToBin12b(int(number1))
+            secondNum = decToBin12b(int(number2))
+            trueValue = decToBin24b(int(number1) * int(number2))
+            stageOneResult = [[], [], [], [], [], []]
+            stageTwoResult = [[], [], [], [], [], [], [], [], [], [], [], []]
+           # stage3Result = [[], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], []]
+            #stagefourResult = [[], []]
+            stagethreeResult = [[], []]
+
+
+            result = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+            #acc = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+            stageOneResult = toMultiply(firstNum, secondNum)
+            # print(stageOneResult)
+            stageTwoResult[0].append(stageOneResult[0][0])
+            # stageTwoResult[0].append(acc[0])
+
+            stageTwoResult[1].append(stageOneResult[0][1])
+            stageTwoResult[1].append(stageOneResult[1][0])
+            # stageTwoResult[1].append(acc[1])
+
+            stageTwoResult[2].append(stageOneResult[0][2])
+            stageTwoResult[2].append(stageOneResult[1][1])
+            stageTwoResult[2].append(stageOneResult[2][0])
+            # stageTwoResult[2].append(acc[2])
+
+            stageTwoResult[3].append(
+                comp4to2appr(stageOneResult[0][3], stageOneResult[1][2], stageOneResult[2][1], stageOneResult[3][0])[0])
+            # stageTwoResult[3].append(stageOneResult[2][1])
+            # stageTwoResult[3].append(stageOneResult[3][0])
+
+            # stageTwoResult[3].append(acc[3])
+
+            stageTwoResult[4].append(
+                comp5to2appr(stageOneResult[0][4], stageOneResult[1][3], stageOneResult[2][2], stageOneResult[3][1],stageOneResult[4][0]
+                             )[0])
+            stageTwoResult[4].append(
+                comp4to2appr(stageOneResult[0][3], stageOneResult[1][2], stageOneResult[2][1], stageOneResult[3][0])[1])
+            #stageTwoResult[4].append(stageOneResult[4][0])
+
+            stageTwoResult[5].append(
+                comp6to2appr(stageOneResult[0][5], stageOneResult[1][4], stageOneResult[2][3], stageOneResult[3][2],stageOneResult[4][1], stageOneResult[5][0])[0])
+            stageTwoResult[5].append(
+                comp5to2appr(stageOneResult[0][4], stageOneResult[1][3], stageOneResult[2][2], stageOneResult[3][1],
+                             stageOneResult[4][0]
+                             )[1])
+            #stageTwoResult[5].append(ha(stageOneResult[4][1], stageOneResult[5][0])[0])
+
+            stageTwoResult[6].append(
+                comp5to2(stageOneResult[1][5], stageOneResult[2][4], stageOneResult[3][3], stageOneResult[4][2],
+                             stageOneResult[5][1],0,0)[0])
+            stageTwoResult[6].append(
+                comp6to2appr(stageOneResult[0][5], stageOneResult[1][4], stageOneResult[2][3], stageOneResult[3][2],
+                             stageOneResult[4][1], stageOneResult[5][0]
+                             )[1])
+            stageTwoResult[6].append(
+                comp5to2(stageOneResult[1][5], stageOneResult[2][4], stageOneResult[3][3], stageOneResult[4][2],
+                         stageOneResult[5][1], 0,0)[2])
+            stageTwoResult[6].append(
+                comp5to2(stageOneResult[1][5], stageOneResult[2][4], stageOneResult[3][3], stageOneResult[4][2],
+                         stageOneResult[5][1], 0,0)[3])
+
+            stageTwoResult[7].append(
+                comp4to2(stageOneResult[2][5], stageOneResult[3][4], stageOneResult[4][3], stageOneResult[5][2],
+                         stageTwoResult[6][2])[0])
+            stageTwoResult[7].append(
+                comp5to2(stageOneResult[1][5], stageOneResult[2][4], stageOneResult[3][3], stageOneResult[4][2],
+                         stageOneResult[5][1], 0,0)[1])
+            stageTwoResult[7].append(
+                comp4to2(stageOneResult[2][5], stageOneResult[3][4], stageOneResult[4][3], stageOneResult[5][2],
+                         stageTwoResult[6][2])[2])
+
+            stageTwoResult[8].append(
+                comp4to2(stageOneResult[3][5], stageOneResult[4][4], stageOneResult[5][3], stageTwoResult[6][3],
+                         stageTwoResult[7][2])[0])
+            stageTwoResult[8].append(
+                comp4to2(stageOneResult[2][5], stageOneResult[3][4], stageOneResult[4][3], stageOneResult[5][2],
+                         stageTwoResult[6][2])[1])
+            stageTwoResult[8].append(
+                comp4to2(stageOneResult[3][5], stageOneResult[4][4], stageOneResult[5][3], stageTwoResult[6][3],
+                         stageTwoResult[7][2])[2])
+
+            stageTwoResult[9].append(fa(stageOneResult[4][5], stageOneResult[5][4], stageTwoResult[8][2])[0])
+            stageTwoResult[9].append(
+                comp4to2(stageOneResult[3][5], stageOneResult[4][4], stageOneResult[5][3], stageTwoResult[6][3],
+                         stageTwoResult[7][2])[2])
+
+
+            stageTwoResult[10].append((stageOneResult[5][5]))
+            stageTwoResult[10].append(fa(stageOneResult[4][5], stageOneResult[5][4], stageTwoResult[8][2])[1])
+
+
+#######################################
+            # stage three
+            stagethreeResult[0].append(stageTwoResult[0][0])  # 0
+
+            stagethreeResult[0].append(1)  # 1
+            #stagethreeResult[1].append(stageTwoResult[1][1])
+
+            stagethreeResult[0].append(1)  # 2
+            #stagethreeResult[1].append(stageTwoResult[2][1])
+
+            stagethreeResult[0].append(stageTwoResult[3][0])
+            #stagethreeResult[1].append(stageTwoResult[3][1]) # 3
+
+            stagethreeResult[0].append(stageTwoResult[4][0])
+            stagethreeResult[1].append(stageTwoResult[4][1]) # 4
+
+            stagethreeResult[0].append(stageTwoResult[5][0])
+            stagethreeResult[1].append(stageTwoResult[5][1]) # 5
+
+            stagethreeResult[0].append(stageTwoResult[6][0])  #6
+            stagethreeResult[1].append(stageTwoResult[6][1])
+
+            stagethreeResult[0].append(stageTwoResult[7][0])  # 7
+            stagethreeResult[1].append(stageTwoResult[7][1])
+
+            stagethreeResult[0].append(stageTwoResult[8][0])  # 8
+            stagethreeResult[1].append(stageTwoResult[8][1])
+
+            stagethreeResult[0].append(stageTwoResult[9][0])  #9
+            stagethreeResult[1].append(stageTwoResult[9][1])
+
+            stagethreeResult[0].append(stageTwoResult[10][0])  #10
+            stagethreeResult[1].append(stageTwoResult[10][1])
+
+
+
+            #stage_carry_ripple_adder
+            result[0] = (stagethreeResult[0][0])
+            result[1] =(stagethreeResult[0][1])
+            #tmp=ha(stagethreeResult[0][1], stagethreeResult[1][0])[0]
+            result[2] = (stagethreeResult[0][2])
+            #tmp=ha(stagethreeResult[0][2], tmp)[0]
+            result[3] = (stagethreeResult[0][3])
+            result[4] = ha(stagethreeResult[0][4],stagethreeResult[1][4])[0]
+            tmp = ha(stagethreeResult[0][4], stagethreeResult[1][4])[1]
+            result[5] =ha(stagethreeResult[0][5], tmp)[0]
+            tmp =  ha(stagethreeResult[0][5],tmp)[1]
+            result[6] =  ha(stagethreeResult[0][6], tmp)[0]
+            tmp =  ha(stagethreeResult[0][6],tmp)[1]
+            result[7] =  ha(stagethreeResult[0][7], tmp)[0]
+            tmp =  ha(stagethreeResult[0][7],tmp)[1]
+            result[8] = ha(stagethreeResult[0][8],tmp)[0]
+            tmp = ha(stagethreeResult[0][8],tmp)[1]
+            result[9] = ha(stagethreeResult[0][9],tmp)[0]
+            tmp = ha(stagethreeResult[0][9],tmp)[1]
+            result[10] = ha(stagethreeResult[0][10],tmp)[0]
+            tmp =  ha(stagethreeResult[0][10],tmp)[1]
+
+
+            binary_vector = result
+
+            reversed_result = binary_vector[::-1]
+
+            binary_string = ''.join(str(bit) for bit in reversed_result)
+
+            decimal_output = int(binary_string, 2)
+
+            expected_result = i * j
+            calculated_result = decimal_output
+            if expected_result == calculated_result:
+                message = f"{expected_result} {calculated_result}\n"
+            else:
+                message = f"{expected_result} {calculated_result}\n"
+                error_count += 1
+            file.write(message)
+            total_count += 1
+
+        error_percentage = (error_count / total_count) * 100
+        error_message = f" {error_count} {error_percentage}"
+        file.write(error_message)
