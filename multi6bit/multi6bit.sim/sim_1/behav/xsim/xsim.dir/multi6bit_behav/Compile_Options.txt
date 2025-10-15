@@ -1,0 +1,1 @@
+-wto "78b41342cefa4c5080a7273d6fa42356" --incr --debug "typical" --relax --mt "2" -L "xil_defaultlib" -L "secureip" --snapshot "multi6bit_behav" "xil_defaultlib.multi6bit" -log "elaborate.log" 

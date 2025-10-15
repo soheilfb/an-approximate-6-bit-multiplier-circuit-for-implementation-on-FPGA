@@ -1,0 +1,51 @@
+Vivado Simulator 2018.3
+Copyright 1986-1999, 2001-2018 Xilinx, Inc. All Rights Reserved.
+Running: C:/Xilinx/Vivado/2018.3/bin/unwrapped/win64.o/xelab.exe -wto 78b41342cefa4c5080a7273d6fa42356 --incr --debug typical --relax --mt 2 -L xil_defaultlib -L secureip --snapshot tb_mult_6bit_top_func_synth xil_defaultlib.tb_mult_6bit_top -log elaborate.log 
+Using 2 slave threads.
+Starting static elaboration
+Completed static elaboration
+Starting simulation data flow analysis
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling package std.standard
+Compiling package std.textio
+Compiling package ieee.std_logic_1164
+Compiling package ieee.numeric_std
+Compiling package unisim.vcomponents
+Compiling package ieee.vital_timing
+Compiling package ieee.vital_primitives
+Compiling package unisim.vpkg
+Compiling architecture ibuf_v of entity unisim.IBUF [\IBUF(1,9)(1,1)(1,4)(1,7)\]
+Compiling architecture fdce_v of entity unisim.FDCE [fdce_default]
+Compiling architecture obuf_v of entity unisim.OBUF [\OBUF(1,9)(1,7)(1,4)\]
+Compiling architecture lut2_v of entity unisim.LUT2 [\LUT2(init="0110")(0,3)\]
+Compiling architecture lut6_v of entity unisim.LUT6 [\LUT6(init="11101000100010000001...]
+Compiling architecture lut4_v of entity unisim.LUT4 [\LUT4(init="1000011101111000")(0...]
+Compiling architecture structure of entity xil_defaultlib.KoggeStoneAdder8 [koggestoneadder8_default]
+Compiling architecture lut3_v of entity unisim.LUT3 [\LUT3(init="10111000")(0,7)\]
+Compiling architecture fdre_v of entity unisim.FDRE [fdre_default]
+Compiling architecture lut6_2_v of entity unisim.LUT6_2 [\LUT6_2(init="000000000000111111...]
+Compiling architecture structure of entity xil_defaultlib.comp4to2_approx_LUT [comp4to2_approx_lut_default]
+Compiling architecture lut6_2_v of entity unisim.LUT6_2 [\LUT6_2(init="000000000000000000...]
+Compiling architecture structure of entity xil_defaultlib.comp5to2_approx [comp5to2_approx_default]
+Compiling architecture lut6_2_v of entity unisim.LUT6_2 [\LUT6_2(init="111010001110100011...]
+Compiling architecture structure of entity xil_defaultlib.full_adder_lut_7 [full_adder_lut_7_default]
+Compiling architecture structure of entity xil_defaultlib.full_adder_lut_8 [full_adder_lut_8_default]
+Compiling architecture structure of entity xil_defaultlib.comp4to2_exact [comp4to2_exact_default]
+Compiling architecture structure of entity xil_defaultlib.full_adder_lut_4 [full_adder_lut_4_default]
+Compiling architecture structure of entity xil_defaultlib.full_adder_lut_5 [full_adder_lut_5_default]
+Compiling architecture structure of entity xil_defaultlib.full_adder_lut_6 [full_adder_lut_6_default]
+Compiling architecture structure of entity xil_defaultlib.comp5to2_exact [comp5to2_exact_default]
+Compiling architecture structure of entity xil_defaultlib.full_adder_lut_1 [full_adder_lut_1_default]
+Compiling architecture structure of entity xil_defaultlib.full_adder_lut_2 [full_adder_lut_2_default]
+Compiling architecture structure of entity xil_defaultlib.full_adder_lut_3 [full_adder_lut_3_default]
+Compiling architecture structure of entity xil_defaultlib.comp5to2_exact_0 [comp5to2_exact_0_default]
+Compiling architecture lut6_2_v of entity unisim.LUT6_2 [\LUT6_2(init="100110011001100101...]
+Compiling architecture structure of entity xil_defaultlib.comp6to2_appr1 [comp6to2_appr1_default]
+Compiling architecture lut2_v of entity unisim.LUT2 [\LUT2(init="1000")(0,3)\]
+Compiling architecture structure of entity xil_defaultlib.full_adder_lut [full_adder_lut_default]
+Compiling architecture structure of entity xil_defaultlib.multi6bit [multi6bit_default]
+Compiling architecture bufg_v of entity unisim.BUFG [bufg_default]
+Compiling architecture structure of entity xil_defaultlib.mult_6bit_top [mult_6bit_top_default]
+Compiling architecture behavioral of entity xil_defaultlib.tb_mult_6bit_top
+Built simulation snapshot tb_mult_6bit_top_func_synth

@@ -1,0 +1,7 @@
+# compile vhdl design source files
+vhdl xil_defaultlib  \
+"tb_mult_6bit_top1_func_impl.vhd" \
+"../../../../../multi6bit.srcs/sim_1/new/tb_mult_6bit_top1.vhd" \
+
+# Do not sort compile order
+nosort

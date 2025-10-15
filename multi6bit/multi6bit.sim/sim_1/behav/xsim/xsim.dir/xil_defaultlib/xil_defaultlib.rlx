@@ -1,0 +1,16 @@
+0.6
+2018.3
+Dec  7 2018
+00:33:28
+C:/Users/SoheilFb/Desktop/multi6bit/multi6bit.srcs/sim_1/new/tb_mult_6bit_top.vhd,1749452782,vhdl,,,,tb_mult_6bit_top,,,,,,,,
+C:/Users/SoheilFb/Desktop/multi6bit/multi6bit.srcs/sim_1/new/tb_mult_6bit_top1.vhd,1749462401,vhdl,,,,tb_mult_6bit_top1,,,,,,,,
+C:/Users/SoheilFb/Desktop/multi6bit/multi6bit.srcs/sources_1/new/CLA-8bit.vhd,1751989682,vhdl,,,,carry_lookahead,,,,,,,,
+C:/Users/SoheilFb/Desktop/multi6bit/multi6bit.srcs/sources_1/new/FA-lut.vhd,1749458032,vhdl,,,,full_adder_lut,,,,,,,,
+C:/Users/SoheilFb/Desktop/multi6bit/multi6bit.srcs/sources_1/new/comp4to2_approx.vhd,1749462632,vhdl,,,,comp4to2_approx,,,,,,,,
+C:/Users/SoheilFb/Desktop/multi6bit/multi6bit.srcs/sources_1/new/comp4to2_exact.vhd,1748855284,vhdl,,,,comp4to2_exact,,,,,,,,
+C:/Users/SoheilFb/Desktop/multi6bit/multi6bit.srcs/sources_1/new/comp5to2_approx.vhd,1749460590,vhdl,,,,comp5to2_approx,,,,,,,,
+C:/Users/SoheilFb/Desktop/multi6bit/multi6bit.srcs/sources_1/new/comp5to2_exact.vhd,1748855324,vhdl,,,,comp5to2_exact,,,,,,,,
+C:/Users/SoheilFb/Desktop/multi6bit/multi6bit.srcs/sources_1/new/comp6to2_appr1.vhd,1749464599,vhdl,,,,comp6to2_appr1,,,,,,,,
+C:/Users/SoheilFb/Desktop/multi6bit/multi6bit.srcs/sources_1/new/kogge_stone8bit.vhd,1752241194,vhdl,,,,cla_4bit,,,,,,,,
+C:/Users/SoheilFb/Desktop/multi6bit/multi6bit.srcs/sources_1/new/multi6bit.vhd,1751991409,vhdl,C:/Users/SoheilFb/Desktop/multi6bit/multi6bit.srcs/sources_1/new/top_6multbit.vhd,,,multi6bit,,,,,,,,
+C:/Users/SoheilFb/Desktop/multi6bit/multi6bit.srcs/sources_1/new/top_6multbit.vhd,1749455468,vhdl,,,,mult_6bit_top_tb,,,,,,,,

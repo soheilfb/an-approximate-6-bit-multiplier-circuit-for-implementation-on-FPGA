@@ -1,0 +1,7 @@
+Vivado Simulator 2018.3
+Copyright 1986-1999, 2001-2018 Xilinx, Inc. All Rights Reserved.
+Running: C:/Xilinx/Vivado/2018.3/bin/unwrapped/win64.o/xelab.exe -wto 78b41342cefa4c5080a7273d6fa42356 --incr --debug typical --relax --mt 2 -L xil_defaultlib -L secureip --snapshot tb_mult_6bit_top1_behav xil_defaultlib.tb_mult_6bit_top1 -log elaborate.log 
+Using 2 slave threads.
+Starting static elaboration
+Completed static elaboration
+INFO: [XSIM 43-4323] No Change in HDL. Linking previously generated obj files to create kernel

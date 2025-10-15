@@ -1,0 +1,15 @@
+# compile vhdl design source files
+vhdl xil_defaultlib  \
+"../../../../multi6bit.srcs/sources_1/new/CLA-8bit.vhd" \
+"../../../../multi6bit.srcs/sources_1/new/FA-lut.vhd" \
+"../../../../multi6bit.srcs/sources_1/new/comp4to2_approx.vhd" \
+"../../../../multi6bit.srcs/sources_1/new/comp4to2_exact.vhd" \
+"../../../../multi6bit.srcs/sources_1/new/comp5to2_approx.vhd" \
+"../../../../multi6bit.srcs/sources_1/new/comp5to2_exact.vhd" \
+"../../../../multi6bit.srcs/sources_1/new/comp6to2_appr1.vhd" \
+"../../../../multi6bit.srcs/sources_1/new/kogge_stone8bit.vhd" \
+"../../../../multi6bit.srcs/sources_1/new/multi6bit.vhd" \
+"../../../../multi6bit.srcs/sim_1/new/tb_mult_6bit_top1.vhd" \
+
+# Do not sort compile order
+nosort

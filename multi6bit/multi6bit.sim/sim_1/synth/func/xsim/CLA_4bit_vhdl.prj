@@ -1,0 +1,8 @@
+# compile vhdl design source files
+vhdl xil_defaultlib  \
+"CLA_4bit_func_synth.vhd" \
+"../../../../../multi6bit.srcs/sources_1/new/FA-lut.vhd" \
+"../../../../../multi6bit.srcs/sources_1/new/4bitCLA.vhd" \
+
+# Do not sort compile order
+nosort
